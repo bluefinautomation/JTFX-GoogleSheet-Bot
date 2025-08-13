@@ -1,18 +1,19 @@
-import json
-import stripe
-import gspread
-import discord
-from discord.ext import commands
-from flask import Flask, request, jsonify, redirect
-from oauth2client.service_account import ServiceAccountCredentials
-import os
-from decouple import config
-import pickle
-from google_auth_oauthlib.flow import InstalledAppFlow
-from google.auth.transport.requests import Request
 import asyncio
-from threading import Thread
+import json
+import os
+import pickle
 from datetime import datetime
+from threading import Thread
+
+import discord
+import gspread
+import stripe
+from decouple import config
+from discord.ext import commands
+from flask import Flask, jsonify, redirect, request
+from google.auth.transport.requests import Request
+from google_auth_oauthlib.flow import InstalledAppFlow
+from oauth2client.service_account import ServiceAccountCredentials
 
 # Initialize Flask app
 app = Flask(__name__)
@@ -84,7 +85,7 @@ async def on_message(message):
                 checkout_session = stripe.checkout.Session.create(
                     payment_method_types=['card'],
                     line_items=[{
-                        'price': 'price_1PXWvCDt39UfBCOTwpKNimKZ',  # Replace with your actual price ID
+                        'price': 'price_1RvcKWDt39UfBCOTBhjn5p8k',  # Replace with your actual price ID
                         'quantity': 1,
                     }],
                     mode='subscription',
@@ -327,4 +328,5 @@ if __name__ == '__main__':
     flask_thread.start()
 
     # Run the Discord bot in the main thread
+    run_discord_bot()
     run_discord_bot()
